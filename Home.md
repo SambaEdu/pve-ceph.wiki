@@ -1,13 +1,15 @@
 # conf initiale ilo
  
 # installation des dépôts hpe
+
 ```
+apt install curl
 echo "deb http://downloads.linux.hpe.com/SDR/repo/mcp/ stretch/current non-free">/etc/apt/sources.list.d/hpe.list
 curl http://downloads.linux.hpe.com/SDR/hpePublicKey2048_key1.pub | apt-key add -
 apt update
-apt install hponcfg
+apt install hponcfg hp-ams
 ```
-récup de la config acvtuelle de la baie: créer un ficiher xml avec : 
+récup de la config actuelle de la baie: créer un ficiher xml avec : 
  
 ```
 <RIBCL VERSION="2.23">
