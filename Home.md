@@ -19,7 +19,7 @@ Mon expérience sur les clusters en prod que j'ai monté est que le problème vi
 ### NET
 Le réseau de service, la redondance n'est pas obligatoire, mais faire un bond avec 2 liens permettra de mieux répartir la charge. On fait du LACP et donc il faut également le configurer sur le switch (trunk sur hp/aruba, etherchannel sur cisco). On met tous les vlans utiles pour les vm dans ce lien en mode tagged. Les interfaces sur le proxmox seront donc du type bond0.x, x étant le numéro du vlan.
 ### iLo
-soit on utilise le port dédié, soit on partage une interface de NET. Les 2 fonctionnent, le mode dédié a l'avantage de permettre de gérer de façon globale les 3 serveurs, mais il faut trois prises en plus sur un switch...
+soit on utilise le port dédié, soit on partage une interface de NET. Les 2 fonctionnent, le mode dédié a l'avantage de permettre de gérer de façon globale les 3 serveurs, mais il faut trois prises en plus sur un switch... En revanche ce n'est pas forcément un switch de tête de réseau. 
 ## proposition de config
 la numérotation correspond à la numérotation iLo 
 - 1 : iLo untagged vlan 1 -> SW1
@@ -44,7 +44,7 @@ Booter le cdrom virtuel... on installera le systmèe sur la carte sd interne de 
 
 ## config spécifique HPE
 pour pouvoir accéder aà la baie il faut des outils spécifiques
-## installation des dépôts hpe
+### installation des dépôts hpe
 
 ```
 apt install curl
@@ -53,6 +53,9 @@ curl http://downloads.linux.hpe.com/SDR/hpePublicKey2048_key1.pub | apt-key add 
 apt update
 apt install hponcfg hp-ams
 ```
+### affectation des disques sur la baie
+A faire une fois qu'un  des serveurs est installé, car il faut disposer des outils HPE sur le serveur.
+
 récup de la config actuelle de la baie: créer un ficiher xml avec : 
  
 ```
