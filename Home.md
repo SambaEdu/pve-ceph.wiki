@@ -39,9 +39,12 @@ Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voul
 - un truc sympa : on peut définir un cdrom virtuel à partir d'une url : par exemple copier l'iso proxmox dans /var/www sur se3 et donner comme adresse `http://se3/proxmox-ve_5.2-1.iso` au boot le serveur bootera direct cette iso.
 
 
+# installation de proxmox
+Booter le cdrom virtuel... on installera le systmèe sur la carte sd interne de 32 GO. A ce stade ne pas s'occuper les disques.
 
-
-# installation des dépôts hpe
+## config spécifique HPE
+pour pouvoir accéder aà la baie il faut des outils spécifiques
+## installation des dépôts hpe
 
 ```
 apt install curl
@@ -106,3 +109,13 @@ créer un fichier xml de cette forme:
 </RIBCL>
 
 ```
+## config diverses
+Ajouter le dépôt pve : 
+```
+deb http://download.proxmox.com/debian/pve stretch pve-no-subscription
+```
+Ajouter les dépôts ceph : 
+```
+pveceph install --version luminous
+```
+
