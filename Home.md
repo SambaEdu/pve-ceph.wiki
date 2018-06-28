@@ -20,9 +20,27 @@ Mon expérience sur les clusters en prod que j'ai monté est que le problème vi
 Le réseau de service, la redondance n'est pas obligatoire, mais faire un bond avec 2 liens permettra de mieux répartir la charge. On fait du LACP et donc il faut également le configurer sur le switch (trunk sur hp/aruba, etherchannel sur cisco). On met tous les vlans utiles pour les vm dans ce lien en mode tagged. Les interfaces sur le proxmox seront donc du type bond0.x, x étant le numéro du vlan.
 ### iLo
 soit on utilise le port dédié, soit on partage une interface de NET. Les 2 fonctionnent, le mode dédié a l'avantage de permettre de gérer de façon globale les 3 serveurs, mais il faut trois prises en plus sur un switch...
+## proposition de config
+la numérotation correspond à la numérotation iLo 
+- 1 : iLo untagged vlan 1 -> SW1
+- 2,3 : NET Bond mode 4 lacp tagged vlan x,y,z -> SW1
+- 4,5,6 : SN Bond mode 6 -> 2 sur SW8-1 et 1 sur SW8-2
+- 7 : SYNC -> SW8-2
 
+L'ip sur serveur sera sur bond.x, qui correspond au vlan PEDA 
 # conf initiale ilo
- 
+## accès
+brancher un cable sur le port 2, on doit obtenir une adresse dhcp... on peut accéder à l'interface web avec les mdp sur les étiquettes.
+
+Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voulu fonctionner chez moi sous linux!), soit l'appli .net à télécharger qui fonctionne très bien sur Windows, soit l'appli android très bien aussi, sauf pour le clavier !
+## configuration
+- on peut basculer ilo sur l'inteface 1, afin d'éviter de se tirer une balle dans le pied en configurant les switches pour NET ensuite.
+- depuis le bios, accéder au controleur 440 et le passer en mode HBA
+- un truc sympa : on peut définir un cdrom virtuel à partir d'une url : par exemple copier l'iso proxmox dans /var/www sur se3 et donner comme adresse `http://se3/proxmox-ve_5.2-1.iso` au boot le serveur bootera direct cette iso.
+
+
+
+
 # installation des dépôts hpe
 
 ```
