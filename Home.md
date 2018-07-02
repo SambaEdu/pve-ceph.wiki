@@ -43,8 +43,8 @@ Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voul
 Booter le cdrom virtuel... on installera le systmèe sur la carte sd interne de 32 GO. A ce stade ne pas s'occuper les disques.
 
 ## config spécifique HPE
-pour pouvoir accéder aà la baie il faut des outils spécifiques
-### installation des dépôts hpe
+Pour pouvoir accéder à la baie il faut des outils spécifiques
+### installation des dépôts HPE
 
 ```
 apt install curl
@@ -56,8 +56,7 @@ apt install hponcfg hp-ams
 ### affectation des disques sur la baie
 A faire une fois qu'un  des serveurs est installé, car il faut disposer des outils HPE sur le serveur.
 
-récup de la config actuelle de la baie: créer un ficiher xml avec : 
- 
+Pour récupérer la configuration actuelle de la baie, créer un ficiher read.xml avec : 
 ```
 <RIBCL VERSION="2.23">
 <LOGIN USER_LOGIN="administrator" PASSWORD="password">
@@ -67,9 +66,9 @@ récup de la config actuelle de la baie: créer un ficiher xml avec :
 </LOGIN>
 </RIBCL>
 ```
-ensuite `hponcfg -f read.xml`
+Exécuter ensuite la commande `hponcfg -f read.xml`
 
-créer un fichier write.xml de cette forme: 
+Pour modifier la configuration de la baie, créer un fichier write.xml de cette forme: 
 ```
 <RIBCL VERSION="2.23">
 <LOGIN USER_LOGIN="administrator" PASSWORD="xxxxx">
@@ -111,13 +110,14 @@ créer un fichier write.xml de cette forme:
 </LOGIN>
 </RIBCL>
 ```
-ensuite `hponcfg -f write.xml`
+Exécuter ensuite la commande `hponcfg -f write.xml`
 
 ## config diverses
-Ajouter le dépôt pve : 
+Modifier le fichier `/etc/apt/sources.list.d/pve-enterprise.list` en mettant le dépôt pve : 
 ```
 deb http://download.proxmox.com/debian/pve stretch pve-no-subscription
 ```
+
 Ajouter les dépôts ceph : 
 ```
 pveceph install --version luminous
