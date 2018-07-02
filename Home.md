@@ -69,7 +69,7 @@ récup de la config actuelle de la baie: créer un ficiher xml avec :
 ```
 ensuite `hponcfg -f read.xml`
 
-créer un fichier xml de cette forme: 
+créer un fichier write.xml de cette forme: 
 ```
 <RIBCL VERSION="2.23">
 <LOGIN USER_LOGIN="administrator" PASSWORD="xxxxx">
@@ -110,8 +110,9 @@ créer un fichier xml de cette forme:
 </HARD_DRIVE_ZONE>
 </LOGIN>
 </RIBCL>
-
 ```
+ensuite `hponcfg -f write.xml`
+
 ## config diverses
 Ajouter le dépôt pve : 
 ```
