@@ -131,7 +131,7 @@ Ajouter les dépôts ceph :
 ```
 pveceph install --version luminous
 ```
-# migration des données du se3
+# migration des données du se3 (physique)
 
 Méthode simple et efficace pour provisionner les données *AVANT* de migrer le serveur : 
 
@@ -147,11 +147,18 @@ On récupérera ensuite ces disques pour se4fs lors de la migration. Il suffira 
 
 Etant donné que Ceph a des liens de parenté avec xfs, j'ai cohisi de formater les disques se3 en xfs, mais on peut faire du ext4.
 
-# migration d'une machine virtuelle sur un disque partagé vers ceph
-si une machine a ses disques sur un SAN iscsi, on peut la migrer à chaud vers un noeud appolo. pour copier le disque vers ceph : 
+# transfert d'une machine virtuelle sur un disque partagé vers ceph
 
-- migrer la vm vers un serveur ayant à la fois le disques iscsi et ceph
+
+Si on veut copier les disques, on clone : 
+
+- migrer la vm vers un serveur ayant à la fois le disques iscsi et ceph (si une machine a ses disques sur un SAN iscsi, on peut la migrer à chaud vers un noeud appolo. )
 - eteindre la vm (pas obligé, mais garantit la cohérence du disque lors du snapshot)
 - dans l'interface choisir 'clone', et lui dire de mettre la copie sur ceph
 - démarrer la nouvelle
 - c'est tout ! 
+
+# transfert d'une machine virtuelle sans disques partagés. 
+
+dans ce cas il faut installer le client ceph sur le proxmox et le connecter au pool appolo.
+Ensuite la procédure est la même que dans le cas précedent : on clone
