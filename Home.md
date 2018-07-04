@@ -131,4 +131,20 @@ Ajouter les dépôts ceph :
 ```
 pveceph install --version luminous
 ```
+# migration des données du se3
+
+Méthode simple et efficace pour provisionner les données *AVANT* de migrer le serveur : 
+
+- créer une vm sur proxmox, avec 1 disque pour /home
+- booter cette vm en pxe sur sysrcd64, passer en shell
+- partitionner et formater /dev/vda1 en xfs
+- mount /dev/vda1 /mnt/custom && cd /mnt/custom
+- rsync -a --progress root@se3:/home/ .
+
+et attendre... répéter la même chose pour chaque disque.
+
+On récupérera ensuite ces disques pour se4fs lors de la migration. Il suffira alors de refaire un rsync pour synchroniser les différences éventuelles avant d'éteindre le se3.
+
+Etant donné que Ceph a des liens de parenté avec xfs, j'ai cohisi de formater les disques se3 en xfs, mais on peut faire du ext4.
+
 
