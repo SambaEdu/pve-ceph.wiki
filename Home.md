@@ -32,6 +32,11 @@ la numérotation correspond à la numérotation iLo
 - 7 : SYNC -> SW8-2
 
 L'ip sur serveur sera sur bond.x, qui correspond au vlan PEDA 
+
+
+Pour la mise à jour des firmware des switchs Aruba HP-2530-8G-PoEP : 
+https://h10145.www1.hpe.com/support/SupportLookUp.aspx  (mais est-ce nécessaire de les flasher ??)
+
 # conf initiale ilo
 ## accès
 Brancher un cable sur le port 2 et le connecter à un réseau qui fournit du DHCP, iLo doit obtenir une adresse dhcp... à laquelle on peut accéder à l'interface web avec les mdp sur les étiquettes du serveur.
