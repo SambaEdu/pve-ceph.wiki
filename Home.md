@@ -34,9 +34,15 @@ la numérotation correspond à la numérotation iLo
 L'ip sur serveur sera sur bond.x, qui correspond au vlan PEDA 
 # conf initiale ilo
 ## accès
-brancher un cable sur le port 2, on doit obtenir une adresse dhcp... on peut accéder à l'interface web avec les mdp sur les étiquettes.
+Brancher un cable sur le port 2 et le connecter à un réseau qui fournit du DHCP, iLo doit obtenir une adresse dhcp... à laquelle on peut accéder à l'interface web avec les mdp sur les étiquettes du serveur.
+
+
 
 Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voulu fonctionner chez moi sous linux!), soit l'appli .net à télécharger qui fonctionne très bien sur Windows, soit l'appli android très bien aussi, sauf pour le clavier !
+
+On peut commencer par l'ajout d'un utilisateur iLo
+
+
 ## configuration
 - on peut basculer ilo sur l'inteface 1, afin d'éviter de se tirer une balle dans le pied en configurant les switches pour NET ensuite.
 - depuis le bios, accéder au controleur 440 et le passer en mode HBA
