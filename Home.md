@@ -150,17 +150,17 @@ pveceph install --version luminous
 
 Méthode simple et efficace pour provisionner les données *AVANT* de migrer le serveur : 
 
-- créer une vm sur proxmox, avec 1 disque pour /home
+- créer une vm sur proxmox, avec 1 disque pour /home 
 - booter cette vm en pxe sur sysrcd64, passer en shell
 - partitionner et formater /dev/vda1 en xfs
 - mount /dev/vda1 /mnt/custom && cd /mnt/custom
 - rsync -a --progress root@se3:/home/ .
 
-et attendre... répéter la même chose pour chaque disque.
+et attendre... répéter  pour chaque partage à copier  (création d'un disque, partitionnement/formatage, montage du disque, copie des données distantes)
 
 On récupérera ensuite ces disques pour se4fs lors de la migration. Il suffira alors de refaire un rsync pour synchroniser les différences éventuelles avant d'éteindre le se3.
 
-Etant donné que Ceph a des liens de parenté avec xfs, j'ai cohisi de formater les disques se3 en xfs, mais on peut faire du ext4.
+Etant donné que Ceph a des liens de parenté avec xfs, j'ai choisi de formater les disques se3 en xfs, mais on peut faire du ext4.
 
 # transfert d'une machine virtuelle sur un disque partagé vers ceph
 
