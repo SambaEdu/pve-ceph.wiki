@@ -40,10 +40,10 @@ Brancher un cable sur le port 2 et le connecter à un réseau qui fournit du DHC
 
 Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voulu fonctionner chez moi sous linux!), soit l'appli .net à télécharger qui fonctionne très bien sur Windows, soit l'appli android très bien aussi, sauf pour le clavier !
 
-On peut commencer par l'ajout d'un utilisateur iLo
+On peut commencer par l'ajout d'un utilisateur iLo pour avoir un accès plus simple.
 
 
-## configuration
+## configuration iLo
 - on peut basculer ilo sur l'inteface 1, afin d'éviter de se tirer une balle dans le pied en configurant les switches pour NET ensuite.
 - depuis le bios, accéder au controleur 440 et le passer en mode HBA
 - un truc sympa : on peut définir un cdrom virtuel à partir d'une url : par exemple copier l'iso proxmox dans /var/www sur se3 et donner comme adresse `http://se3/proxmox-ve_5.2-1.iso` au boot le serveur bootera direct cette iso.
