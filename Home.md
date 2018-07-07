@@ -33,15 +33,35 @@ la numérotation correspond à la numérotation iLo
 
 L'ip sur serveur sera sur bond.x, qui correspond au vlan PEDA 
 
+### Par exemple, ljoly propose :
 
-Pour la mise à jour des firmware des switchs Aruba HP-2530-8G-PoEP : 
+
+- 4 ports du haut de gauche à droite :
+-- Eno52 : sync
+-- Eno51 : bond0
+-- Eno50 : bond0
+-- Eno49 : bond0
+
+avec Bond0 : réseau SN pour ceph
+
+- 3 Ports du bas de gauche à droite :
+-- Port iLO
+-- Eno1 : bond1
+-- Eno2 : bond1
+avec Bond1 : agrégat LACP vers le routeur du lycée 
+
+
+
+### Voir la page pour la conf des switchs
+
+### Pour la mise à jour des firmware des switchs Aruba HP-2530-8G-PoEP : 
 https://h10145.www1.hpe.com/support/SupportLookUp.aspx  (mais est-ce nécessaire de les flasher ??)
 
 # conf initiale ilo
 ## accès
 Brancher un cable sur le port 2 et le connecter à un réseau qui fournit du DHCP, iLo doit obtenir une adresse dhcp... à laquelle on peut accéder à l'interface web avec les mdp sur les étiquettes du serveur.
 
-
+Les licences sont pré saisies. Mais si reset =  effacé la licence.
 
 Pour accéder à la console il faut utiliser soit l'applet java (n'a jamais voulu fonctionner chez moi sous linux!), soit l'appli .net à télécharger qui fonctionne très bien sur Windows, soit l'appli android très bien aussi, sauf pour le clavier !
 
