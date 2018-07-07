@@ -36,18 +36,19 @@ L'ip sur serveur sera sur bond.x, qui correspond au vlan PEDA
 ### Par exemple, ljoly propose :
 
 
-- 4 ports du haut de gauche à droite :
--- Eno52 : sync
--- Eno51 : bond0
--- Eno50 : bond0
--- Eno49 : bond0
+Les 4 ports du haut de gauche à droite :
+- Eno52 : sync
+- Eno51 : bond0
+- Eno50 : bond0
+- Eno49 : bond0
 
 avec Bond0 : réseau SN pour ceph
 
-- 3 Ports du bas de gauche à droite :
--- Port iLO
--- Eno1 : bond1
--- Eno2 : bond1
+Les 3 Ports du bas de gauche à droite :
+- Port iLO
+- Eno1 : bond1
+- Eno2 : bond1
+
 avec Bond1 : agrégat LACP vers le routeur du lycée 
 
 
